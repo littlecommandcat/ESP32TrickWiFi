@@ -17,34 +17,19 @@ bool resettingMac = false;
 WebServer server(80);
 DNSServer dnsServer;
 
-const char PAGE[] PROGMEM = R"HTML(<!DOCTYPE html>
-<html lang="zh-Hant">
-<head>
+const char PAGE_HEAD[] PROGMEM = R"HTML(<!DOCTYPE html>
+<html lang="zh-Hant"><head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
-body {
-    background: #111;
-    color: white;
-    font-family: sans-serif;
-    text-align: center;
-    padding: 40px 20px;
-}
-img {
-    display: block;
-    width: 100%;
-    max-width: 600px;
-    margin: 0 auto;
-    border-radius: 8px;
-}
-</style>
-</head>
-<body>
-<h2>沒網路還想偷蹭？</h2>
-<img src="/rick.jpg" alt="Rickroll">
-</body>
-</html>
-)HTML";
+body { background:#111; color:white; font-family:sans-serif; text-align:center; padding:40px 20px; }
+img { display:block; width:100%; max-width:600px; margin:0 auto; border-radius:8px; }
+</style></head><body><h2>)HTML";
+
+const char PAGE_MIDDLE[] PROGMEM = R"HTML(</h2>
+<img src="/rick.jpg" alt="Rickroll">)HTML";
+
+const char PAGE_TAIL[] PROGMEM = R"HTML(</body></html>)HTML";
 
 struct Device {
     String mac;
@@ -207,7 +192,16 @@ void handlePage() {
     Serial.println("Portal page opened");
 
     server.sendHeader("Cache-Control", "no-store");
-    server.send_P(200, "text/html", PAGE);
+
+    String page;
+    page.reserve(512);
+    page += String(F(PAGE_HEAD));
+    page += TITLE;
+    page += String(F(PAGE_MIDDLE));
+    page += DESCRIPTION;
+    page += String(F(PAGE_TAIL));
+
+    server.send(200, "text/html", page);
 }
 
 void handleRedirect() {

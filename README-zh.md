@@ -29,11 +29,13 @@
 ```h
 #pragma once
 
-#define SSID "Free Wifi"       // Wi-Fi 網路名稱
-#define PASS nullptr           // Wi-Fi 密碼（nullptr 表示開放式網路）
+#define SSID "Free Wifi"       // WiFi 網路名稱
+#define PASS nullptr           // WiFi 密碼（nullptr 表示開放式網路）
 #define KICK_AFTER_MS 7000     // 斷線等待時間（毫秒）
 #define MAX_CONNECTION 6       // 最大連線裝置數量
 #define LED_PIN 2              // LED GPIO 腳位
+#define TITLE "No free WiFi!"  // WiFi 網頁大標題
+#define DESCRIPTION ""         // WiFi 網頁解釋
 ```
 
 ## 功能特色
