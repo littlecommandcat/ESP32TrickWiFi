@@ -8,7 +8,8 @@
 #include <algorithm>
 #include <mutex>
 #include "Image.h"
-#include "secret.h"
+#include "config.h"
+#include "Monitor.h"
 
 bool controlled = false;
 bool resettingMac = false;
@@ -139,7 +140,6 @@ void checkConnections() {
         }
     }
     
-    // 僅在裝置清單有變動時才輸出
     if (changed) {
         Serial.println("\n===== Connected Devices =====");
         Serial.printf("Connected: %d\n", stationList.num);
@@ -414,6 +414,7 @@ void setup() {
 
     Serial.println("HTTP Server Started");
     digitalWrite(LED_PIN, HIGH);
+    Monitor::printStats(); 
 }
 
 void loop() {
@@ -433,4 +434,5 @@ void loop() {
     }
 
     resetWhenEmpty();
+    Monitor::printEvery(5000);
 }
