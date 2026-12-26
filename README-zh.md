@@ -17,7 +17,7 @@
 
 ## 設定方式
 
-將 [`secret.example.h`](./src/rick-wifi/secret.example.h) 複製並重新命名為 `secret.h`，接著填入你想要的惡作劇 WiFi 名稱：
+將 [`config.example.h`](./src/rick-wifi/config.example.h) 複製並重新命名為 `config.h`，接著填入你想要的惡作劇 WiFi 名稱：
 
 ```h
 #pragma once

@@ -15,7 +15,7 @@ A small trick project for esp32 dev kit v1 create a fake free WiFi and let users
 
 ## Configuration
 
-Edit [`secret.example.h`](./src/rick-wifi/secret.example.h) as `secret.h` and fill your trick WiFi name:
+Edit [`config.example.h`](./src/rick-wifi/config.example.h) as `config.h` and fill your trick WiFi name:
 
 ```h
 #pragma once
