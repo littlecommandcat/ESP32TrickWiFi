@@ -10,13 +10,6 @@
 #include "Image.h"
 #include "secret.h"
 
-#define LED_PIN 2
-// #define LED_PIN 14
-
-const char *ssid = SSID;
-
-const unsigned long KICK_AFTER_MS = 7000;
-
 bool controlled = false;
 bool resettingMac = false;
 
@@ -145,27 +138,27 @@ void checkConnections() {
             }
         }
     }
-
-    Serial.println("\n===== Connected Devices =====");
-    Serial.printf("Connected: %d\n", stationList.num);
-
-    for (size_t i = 0; i < currentList.size(); i++) {
-        const Device &device = currentList[i];
-
-        Serial.printf(
-            "Device %d | MAC: %s | RSSI: %d dBm\n",
-            (int)i + 1,
-            device.mac.c_str(),
-            device.rssi
-        );
-    }
-
+    
+    // 僅在裝置清單有變動時才輸出
     if (changed) {
-        Serial.println("Device List Changed");
-    }
+        Serial.println("\n===== Connected Devices =====");
+        Serial.printf("Connected: %d\n", stationList.num);
 
-    Serial.printf("Temporarily Blocked: %d\n", (int)blockedList.size());
-    Serial.println("=============================");
+        for (size_t i = 0; i < currentList.size(); i++) {
+            const Device &device = currentList[i];
+
+            Serial.printf(
+                "Device %d | MAC: %s | RSSI: %d dBm\n",
+                (int)i + 1,
+                device.mac.c_str(),
+                device.rssi
+            );
+        }
+
+        Serial.println("Device List Changed");
+        Serial.printf("Temporarily Blocked: %d\n", (int)blockedList.size());
+        Serial.println("=============================");
+    }
 
     deviceList = currentList;
     initialized = true;
@@ -270,7 +263,7 @@ void handleImage() {
 }
 
 bool startPortal() {
-    if (!WiFi.softAP(ssid)) {
+    if (!WiFi.softAP(SSID, PASS, 1, 0, MAX_CONNECTION)) {
         Serial.println("Failed to start Access Point");
         return false;
     }
@@ -281,7 +274,7 @@ bool startPortal() {
     }
 
     Serial.println("Access Point Started");
-    Serial.printf("SSID: %s\n", ssid);
+    Serial.printf("ssid: %s\n", SSID);
     Serial.printf("IP: %s\n", WiFi.softAPIP().toString().c_str());
     Serial.printf("AP MAC: %s\n", WiFi.softAPmacAddress().c_str());
 
