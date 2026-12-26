@@ -1,5 +1,12 @@
 # RickWiFi
 
+[![C++](https://img.shields.io/badge/C++-00599C?style=for-the-badge&logo=c%2B%2B&logoColor=white)](#)
+[![ESP32](https://img.shields.io/badge/ESP32-E7352C?style=for-the-badge&logo=espressif&logoColor=white)](#)
+[![Arduino](https://img.shields.io/badge/Arduino-008184?style=for-the-badge&logo=arduino&logoColor=white)](#)
+[![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)](#)
+
+English | [繁體中文](./README-zh.md)
+
 A small trick project for esp32 dev kit v1 create a fake free WiFi and let users watch rick roll!
 
 > [!WARNING]
@@ -20,7 +27,11 @@ Edit [`config.example.h`](./src/rick-wifi/config.example.h) as `config.h` and fi
 ```h
 #pragma once
 
-#define SSID "Free Wifi"  // Fill as your trick WiFi name
+#define SSID "Free Wifi"       // Wi-Fi network name
+#define PASS nullptr           // Wi-Fi password (nullptr = open network)
+#define KICK_AFTER_MS 7000     // Disconnect timeout in milliseconds
+#define MAX_CONNECTION 6       // Maximum number of connected devices
+#define LED_PIN 2              // LED GPIO pin
 ```
 
 ## Features

@@ -1,5 +1,12 @@
 # RickWiFi
 
+[![C++](https://img.shields.io/badge/C++-00599C?style=for-the-badge&logo=c%2B%2B&logoColor=white)](#)
+[![ESP32](https://img.shields.io/badge/ESP32-E7352C?style=for-the-badge&logo=espressif&logoColor=white)](#)
+[![Arduino](https://img.shields.io/badge/Arduino-008184?style=for-the-badge&logo=arduino&logoColor=white)](#)
+[![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)](#)
+
+[English](./README.md) | 繁體中文
+
 這是一個適用於 ESP32 Dev Kit v1 的趣味惡作劇專案，透過建立假的免費 WiFi 熱點，讓連線的使用者看到 Rick Roll 畫面！
 
 > 中文版由AI翻譯
@@ -21,7 +28,12 @@
 
 ```h
 #pragma once
-#define SSID "Free Wifi" // 填入你的惡作劇 WiFi 名稱
+
+#define SSID "Free Wifi"       // Wi-Fi 網路名稱
+#define PASS nullptr           // Wi-Fi 密碼（nullptr 表示開放式網路）
+#define KICK_AFTER_MS 7000     // 斷線等待時間（毫秒）
+#define MAX_CONNECTION 6       // 最大連線裝置數量
+#define LED_PIN 2              // LED GPIO 腳位
 ```
 
 ## 功能特色
